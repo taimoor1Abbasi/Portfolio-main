@@ -2,8 +2,8 @@
 
 :root {
   font-family: 'DM Sans', Arial, sans-serif;
-  color: #20231f;
-  background: #f3f2ed;
+  color: #10233f;
+  background: #edf4fb;
   font-synthesis: none;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
@@ -24,8 +24,8 @@ html {
 body {
   min-width: 320px;
   margin: 0;
-  background: #f3f2ed;
-  color: #20231f;
+  background: #edf4fb;
+  color: #10233f;
 }
 
 body,
@@ -45,16 +45,19 @@ a {
 }
 
 a:focus-visible {
-  outline: 2px solid #e86d3f;
+  outline: 2px solid #2f80ed;
   outline-offset: 5px;
 }
 
 .tb-site {
-  --tb-ink: #20231f;
-  --tb-muted: #777a72;
-  --tb-paper: #f3f2ed;
-  --tb-line: rgba(32, 35, 31, 0.18);
-  --tb-orange: #e86d3f;
+  --tb-ink: #10233f;
+  --tb-muted: #66809f;
+  --tb-paper: #edf4fb;
+  --tb-line: rgba(32, 93, 153, 0.18);
+  --tb-orange: #2f80ed;
+  --tb-blue: #2f80ed;
+  --tb-blue-bright: #63a4ff;
+  --tb-blue-deep: #091d35;
   overflow: hidden;
   background: var(--tb-paper);
 }
@@ -104,7 +107,7 @@ a:focus-visible {
 
 .tb-nav a:hover,
 .tb-text-link:hover {
-  color: var(--tb-orange);
+  color: var(--tb-blue);
 }
 
 .tb-nav a > span {
@@ -138,6 +141,8 @@ a:focus-visible {
   min-height: min(760px, calc(100svh - 92px));
   margin: 0 auto;
   padding: 76px 0 106px;
+  background:
+    radial-gradient(circle at 84% 42%, rgba(99, 164, 255, 0.12), transparent 24%);
 }
 
 .tb-hero__copy {
@@ -161,8 +166,8 @@ a:focus-visible {
   width: 7px;
   height: 7px;
   border-radius: 50%;
-  background: #6f9c5e;
-  box-shadow: 0 0 0 4px rgba(111, 156, 94, 0.13);
+  background: #63a4ff;
+  box-shadow: 0 0 0 4px rgba(99, 164, 255, 0.18);
 }
 
 .tb-hero h1 {
@@ -191,7 +196,7 @@ a:focus-visible {
 .tb-hero__bottom > p {
   max-width: 345px;
   margin: 0;
-  color: #656861;
+  color: #526a88;
   font-size: 15px;
   line-height: 1.8;
 }
@@ -231,8 +236,8 @@ a:focus-visible {
   width: min(100%, 430px);
   justify-self: end;
   padding: 16px;
-  border: 1px solid rgba(32, 35, 31, 0.14);
-  background: #e4e3dc;
+  border: 1px solid rgba(47, 128, 237, 0.22);
+  background: #dbeafb;
   transform: rotate(2deg);
   animation: tb-card-in 700ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
 }
@@ -244,7 +249,7 @@ a:focus-visible {
   display: flex;
   justify-content: space-between;
   gap: 12px;
-  color: #6b6d66;
+  color: #66809f;
   font-family: 'DM Mono', monospace;
   font-size: 9px;
   letter-spacing: 0.08em;
@@ -259,9 +264,9 @@ a:focus-visible {
   overflow: hidden;
   aspect-ratio: 1.03;
   background:
-    radial-gradient(ellipse at 75% 30%, rgba(232, 109, 63, 0.32), transparent 38%),
-    radial-gradient(ellipse at 22% 78%, rgba(171, 183, 142, 0.4), transparent 40%),
-    #aaa99f;
+    radial-gradient(ellipse at 75% 30%, rgba(99, 164, 255, 0.5), transparent 38%),
+    radial-gradient(ellipse at 22% 78%, rgba(47, 128, 237, 0.38), transparent 40%),
+    #91b8e5;
 }
 
 .tb-profile-card__portrait::before,
@@ -323,7 +328,7 @@ a:focus-visible {
 
 .tb-work {
   padding: 132px max(56px, calc((100% - 1440px) / 2)) 142px;
-  background: #e8e7e0;
+  background: #dceafa;
 }
 
 .tb-section-heading {
@@ -387,18 +392,18 @@ a:focus-visible {
 }
 
 .tb-project--violet {
-  background: #d7d1e4;
-  --project-ink: #343044;
+  background: #4e93dc;
+  --project-ink: #09203b;
 }
 
 .tb-project--lime {
-  background: #d9e3ce;
-  --project-ink: #273524;
+  background: #9bc4f0;
+  --project-ink: #10233f;
 }
 
 .tb-project--orange {
-  background: #efcfbd;
-  --project-ink: #402d25;
+  background: #c7dcf4;
+  --project-ink: #10233f;
 }
 
 .tb-project__top {
@@ -432,7 +437,7 @@ a:focus-visible {
 .tb-project:hover .tb-project__arrow {
   transform: rotate(45deg);
   background: var(--project-ink);
-  color: #f3f2ed;
+  color: #edf4fb;
 }
 
 .tb-project__content {
@@ -521,7 +526,7 @@ a:focus-visible {
 .tb-about__intro {
   max-width: 580px;
   margin: 24px 0 52px;
-  color: #666961;
+  color: #526a88;
   font-size: 14px;
   line-height: 1.9;
 }
@@ -569,7 +574,7 @@ a:focus-visible {
 }
 
 .tb-resume-skills .tb-tags span {
-  color: #555951;
+  color: #526a88;
 }
 
 .tb-resume-block {
@@ -623,7 +628,7 @@ a:focus-visible {
 .tb-resume-entry ul {
   margin: 0;
   padding-left: 18px;
-  color: #666961;
+  color: #526a88;
   list-style: disc;
 }
 
@@ -641,7 +646,7 @@ a:focus-visible {
 
 .tb-education__grid article {
   padding: 18px;
-  background: #e8e7e0;
+  background: #dceafa;
 }
 
 .tb-education__grid article > span {
@@ -658,7 +663,7 @@ a:focus-visible {
 
 .tb-education__grid p {
   margin: 8px 0 0;
-  color: #666961;
+  color: #526a88;
   font-size: 11px;
   line-height: 1.6;
 }
@@ -681,18 +686,18 @@ a:focus-visible {
 }
 
 .tb-certifications .tb-tags span {
-  color: #555951;
+  color: #526a88;
 }
 
 .tb-contact {
   position: relative;
   padding: 112px max(56px, calc((100% - 1440px) / 2)) 28px;
-  background: #222620;
-  color: #f3f2ed;
+  background: #091d35;
+  color: #edf4fb;
 }
 
 .tb-contact > .tb-eyebrow {
-  color: #a4a79c;
+  color: #91b3d7;
 }
 
 .tb-contact h2 {
@@ -701,12 +706,12 @@ a:focus-visible {
 }
 
 .tb-contact h2 em {
-  color: #ed8a61;
+  color: #63a4ff;
 }
 
 .tb-contact__note {
   margin: 0;
-  color: #b7bab1;
+  color: #b3c9e3;
   font-size: 13px;
 }
 
@@ -723,19 +728,19 @@ a:focus-visible {
   min-width: 155px;
   justify-content: space-between;
   padding: 13px 15px;
-  border: 1px solid rgba(243, 242, 237, 0.34);
+  border: 1px solid rgba(173, 206, 242, 0.38);
   border-radius: 99px;
   font-size: 12px;
   transition: background 180ms ease, color 180ms ease;
 }
 
 .tb-contact__links a:hover {
-  background: #f3f2ed;
-  color: #222620;
+  background: #edf4fb;
+  color: #091d35;
 }
 
 .tb-contact__links span {
-  color: #ed8a61;
+  color: #63a4ff;
   font-size: 17px;
 }
 
@@ -746,15 +751,15 @@ a:focus-visible {
   gap: 16px;
   margin-top: 128px;
   padding-top: 20px;
-  border-top: 1px solid rgba(243, 242, 237, 0.2);
-  color: #a4a79c;
+  border-top: 1px solid rgba(173, 206, 242, 0.22);
+  color: #91b3d7;
   font-family: 'DM Mono', monospace;
   font-size: 9px;
   letter-spacing: 0.04em;
 }
 
 .tb-wordmark--footer {
-  color: #f3f2ed;
+  color: #edf4fb;
   font-family: 'DM Sans', Arial, sans-serif;
   font-size: 9px;
 }
@@ -762,8 +767,8 @@ a:focus-visible {
 .tb-wordmark--footer .tb-wordmark__mark {
   width: 30px;
   height: 30px;
-  background: #f3f2ed;
-  color: #222620;
+  background: #edf4fb;
+  color: #091d35;
 }
 
 .tb-footer > a:last-child {
@@ -771,7 +776,7 @@ a:focus-visible {
 }
 
 .tb-footer > a:last-child:hover {
-  color: #f3f2ed;
+  color: #edf4fb;
 }
 
 @keyframes tb-card-in {

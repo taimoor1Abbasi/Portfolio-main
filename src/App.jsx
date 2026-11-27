@@ -148,7 +148,6 @@ export default function App() {
         <section className="tb-about" id="about">
           <div className="tb-about__label">
             <p className="tb-eyebrow">A LITTLE ABOUT ME</p>
-            <span className="tb-about__asterisk" aria-hidden="true">✳</span>
           </div>
           <div className="tb-about__content">
             <h2>

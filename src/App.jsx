@@ -352,8 +352,8 @@ export default function App() {
             <h1>Engineering secure products for the <em>real world.</em></h1>
             <div className="tb-hero__bottom">
               <p>
-                I’m Taimoor Abbasi, a full-stack developer with 4+ years of
-                experience building fast, scalable, security-first web and mobile applications.
+                I’m Taimoor Abbasi, a full-stack developer with 2+ years of
+                freelance experience building fast, scalable, security-first web and mobile applications.
               </p>
               <a className="tb-button" href="#work">Explore selected work <Arrow /></a>
             </div>
@@ -370,7 +370,6 @@ export default function App() {
               />
             </div>
             <div className="tb-profile-card__bottom">
-              <span>4+ YEARS EXPERIENCE</span>
               <span>WEB · iOS · ANDROID</span>
             </div>
             <span className="tb-profile-card__scribble" aria-hidden="true">↗</span>
@@ -478,19 +477,47 @@ export default function App() {
               <h3 className="tb-resume-block__heading">Experience</h3>
               <article className="tb-resume-entry">
                 <div className="tb-resume-entry__meta">
-                  <span>APR 2021 — PRESENT</span>
-                  <span>PAKISTAN · CANADA</span>
+                  <span>APR 2025 — PRESENT</span>
+                  <span>INDEPENDENT</span>
                 </div>
-                <h4>Full-Stack Web Developer</h4>
+                <h4>Freelance Full-Stack Developer</h4>
                 <ul>
-                  <li>Built web applications and MVPs end-to-end, from database schemas and REST/GraphQL APIs to responsive React and Next.js interfaces.</li>
-                  <li>Delivered SaaS and real-time dashboards with RBAC, OAuth 2.0, JWT, session security, and multi-tenant workflows.</li>
-                  <li>Integrated payment gateways, third-party APIs, and webhooks; improved performance, authentication hardening, and cloud deployment.</li>
+                  <li>Lead client projects from requirements and MVP planning through implementation, release, and ongoing support.</li>
+                  <li>Build responsive web and mobile applications, SaaS features, and real-time dashboards with React and Next.js.</li>
+                  <li>Design database schemas and develop REST and GraphQL APIs for application workflows and multi-tenant products.</li>
+                  <li>Implement role-based access, OAuth 2.0, JWT, and secure session flows.</li>
+                  <li>Integrate payment gateways, third-party APIs, and webhooks, and support secure cloud deployments.</li>
+                  <li>Troubleshoot and optimize application performance, strengthen authentication, and refine features based on client feedback.</li>
                 </ul>
               </article>
               <article className="tb-resume-entry">
                 <div className="tb-resume-entry__meta">
-                  <span>FEB 2020 — NOV 2020</span>
+                  <span>SEP 2024 — MAR 2025</span>
+                  <span>OAKVILLE, ONTARIO · CANADA</span>
+                </div>
+                <h4>Data Product Owner</h4>
+                <p className="tb-resume-entry__organization">FirstService Residential · Contract</p>
+                <ul>
+                  <li>Managed master-data product backlogs through profiling, quality remediation, source-to-target mapping, and ERP readiness.</li>
+                  <li>Translated business needs into user stories and acceptance criteria with subject matter experts and technical teams.</li>
+                  <li>Tracked data-domain readiness, dependencies, and quality risks across migration waves.</li>
+                </ul>
+              </article>
+              <article className="tb-resume-entry">
+                <div className="tb-resume-entry__meta">
+                  <span>MAR 2024 — AUG 2024</span>
+                  <span>SILARIS SOLUTIONS</span>
+                </div>
+                <h4>Front-End Developer (Angular)</h4>
+                <ul>
+                  <li>Built responsive web interfaces using Angular, HTML, CSS, and JavaScript.</li>
+                  <li>Implemented interactive front-end features with JavaScript and jQuery.</li>
+                  <li>Contributed to enterprise web development through Agile delivery cycles.</li>
+                </ul>
+              </article>
+              <article className="tb-resume-entry">
+                <div className="tb-resume-entry__meta">
+                  <span>FEB 2020 — NOV 2021</span>
                   <span>PAKISTAN</span>
                 </div>
                 <h4>Intern</h4>

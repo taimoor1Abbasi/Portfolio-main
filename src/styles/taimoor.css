@@ -495,6 +495,257 @@ a:focus-visible {
   font-size: 17px;
 }
 
+.tb-project-feature {
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: clamp(24px, 5vw, 64px);
+  background: #edf4fb;
+  border: 1px solid var(--tb-line);
+  border-radius: 18px;
+  box-shadow: 0 22px 65px rgba(30, 70, 110, 0.08);
+}
+
+.tb-project-feature__header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 32px;
+  margin-bottom: 42px;
+}
+
+.tb-project-carousel {
+  overflow: hidden;
+  border: 1px solid var(--tb-line);
+  border-radius: 12px;
+  background: #fff;
+}
+
+.tb-project-carousel:focus-visible,
+.tb-project-carousel__arrows button:focus-visible {
+  outline: 2px solid var(--tb-blue);
+  outline-offset: 4px;
+}
+
+.tb-project-slide {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(240px, 0.75fr);
+  min-height: 390px;
+}
+
+.tb-project-slide__image {
+  display: grid;
+  min-width: 0;
+  min-height: 330px;
+  margin: 0;
+  padding: 22px;
+  place-items: center;
+  background: #e6eff9;
+}
+
+.tb-project-slide__image img {
+  display: block;
+  width: 100%;
+  max-height: 430px;
+  object-fit: contain;
+}
+
+.tb-project-slide__image--dark {
+  background: #10233f;
+}
+
+.tb-project-slide__visual {
+  display: flex;
+  width: 100%;
+  min-height: 286px;
+  flex-direction: column;
+  justify-content: center;
+  padding: clamp(24px, 4vw, 48px);
+  background: #10233f;
+  color: #edf4fb;
+}
+
+.tb-project-slide__visual > span {
+  color: #91b3d7;
+  font-family: 'DM Mono', monospace;
+  font-size: 10px;
+}
+
+.tb-project-slide__visual > strong {
+  margin: 14px 0 24px;
+  font-family: 'Manrope', Arial, sans-serif;
+  font-size: clamp(22px, 3vw, 34px);
+  font-weight: 500;
+  letter-spacing: -0.06em;
+  line-height: 1.15;
+}
+
+.tb-project-slide__visual ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tb-project-slide__visual li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 0;
+  border-top: 1px solid rgba(173, 206, 242, 0.22);
+  font-size: 12px;
+}
+
+.tb-project-slide__visual li span {
+  color: #63a4ff;
+  font-family: 'DM Mono', monospace;
+  font-size: 9px;
+}
+
+.tb-project-slide__content {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: clamp(26px, 4vw, 54px);
+}
+
+.tb-project-slide__content h4 {
+  margin: 0;
+  font-family: 'Manrope', Arial, sans-serif;
+  font-size: clamp(25px, 3.2vw, 40px);
+  font-weight: 500;
+  letter-spacing: -0.07em;
+  line-height: 1.1;
+}
+
+.tb-project-slide__content > p:last-child {
+  margin: 18px 0 0;
+  color: var(--tb-muted);
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+.tb-project-carousel__controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 18px;
+  border-top: 1px solid var(--tb-line);
+}
+
+.tb-projects-carousel__controls {
+  max-width: 1440px;
+  margin: 18px auto 0;
+  padding-right: clamp(24px, 5vw, 64px);
+  padding-left: clamp(24px, 5vw, 64px);
+}
+
+.tb-project-carousel__count {
+  font-family: 'DM Mono', monospace;
+  font-size: 11px;
+}
+
+.tb-project-carousel__count span {
+  color: var(--tb-muted);
+}
+
+.tb-project-carousel__arrows {
+  display: flex;
+  gap: 8px;
+}
+
+.tb-project-carousel__arrows button {
+  display: grid;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  place-items: center;
+  border: 1px solid var(--tb-line);
+  border-radius: 50%;
+  background: transparent;
+  color: var(--tb-ink);
+  cursor: pointer;
+  font-size: 20px;
+  transition: background 180ms ease, color 180ms ease;
+}
+
+.tb-project-carousel__arrows button:hover {
+  background: var(--tb-ink);
+  color: var(--tb-paper);
+}
+
+.tb-project-feature__eyebrow {
+  margin: 0 0 14px;
+  color: var(--tb-muted);
+  font-family: 'DM Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 0.06em;
+}
+
+.tb-project-feature__header h3 {
+  margin: 0;
+  font-family: 'Manrope', Arial, sans-serif;
+  font-size: clamp(28px, 4vw, 48px);
+  font-weight: 500;
+  letter-spacing: -0.07em;
+}
+
+.tb-project-feature__description {
+  max-width: 620px;
+  margin: 16px 0 0;
+  color: var(--tb-muted);
+  font-size: 14px;
+  line-height: 1.75;
+}
+
+.tb-project-feature__link {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 12px;
+  margin-top: 3px;
+  padding: 12px 16px;
+  border: 1px solid var(--tb-line);
+  border-radius: 99px;
+  font-size: 12px;
+  transition: background 180ms ease, color 180ms ease;
+}
+
+.tb-project-feature__link:hover {
+  background: var(--tb-ink);
+  color: var(--tb-paper);
+}
+
+.tb-project-feature__link span {
+  color: var(--tb-orange);
+  font-size: 16px;
+}
+
+.tb-project-gallery {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.tb-project-gallery figure {
+  min-width: 0;
+  margin: 0;
+}
+
+.tb-project-gallery img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1.3;
+  object-fit: cover;
+  object-position: top center;
+  background: #dceafa;
+}
+
+.tb-project-gallery figcaption {
+  margin-top: 12px;
+  color: var(--tb-muted);
+  font-size: 11px;
+  line-height: 1.5;
+}
+
 .tb-about {
   display: grid;
   grid-template-columns: minmax(170px, 0.65fr) minmax(0, 1.5fr);
@@ -529,6 +780,11 @@ a:focus-visible {
   color: #526a88;
   font-size: 14px;
   line-height: 1.9;
+}
+
+.tb-about__actions {
+  display: flex;
+  margin: -30px 0 36px;
 }
 
 .tb-focus-list {
@@ -823,6 +1079,22 @@ a:focus-visible {
     min-height: 330px;
   }
 
+  .tb-project-feature__header {
+    flex-direction: column;
+  }
+
+  .tb-project-slide {
+    grid-template-columns: 1fr;
+  }
+
+  .tb-project-slide__image {
+    min-height: 0;
+  }
+
+  .tb-project-slide__image img {
+    max-height: 380px;
+  }
+
   .tb-about {
     grid-template-columns: 1fr;
     gap: 32px;
@@ -953,6 +1225,28 @@ a:focus-visible {
     font-size: 34px;
   }
 
+  .tb-project-feature {
+    padding: 20px;
+  }
+
+  .tb-projects-carousel__controls {
+    padding-right: 20px;
+    padding-left: 20px;
+  }
+
+  .tb-project-feature__header {
+    gap: 22px;
+    margin-bottom: 28px;
+  }
+
+  .tb-project-slide__image {
+    padding: 12px;
+  }
+
+  .tb-project-slide__content {
+    padding: 26px 20px 30px;
+  }
+
   .tb-text-link {
     margin-top: 24px;
     font-size: 11px;
@@ -969,6 +1263,10 @@ a:focus-visible {
   .tb-about__intro {
     margin: 20px 0 34px;
     font-size: 13px;
+  }
+
+  .tb-about__actions {
+    margin: -12px 0 28px;
   }
 
   .tb-focus-list > div {

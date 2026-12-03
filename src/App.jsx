@@ -1,4 +1,4 @@
-import React, { useEffect } from 'react';
+import React, { useEffect, useState } from 'react';
 
 const links = {
   github: 'https://github.com/taimoor1Abbasi',
@@ -6,71 +6,305 @@ const links = {
   email: 'mailto:taimoorabbasia6@gmail.com',
 };
 
-const projects = [
-  {
-    number: '01',
-    name: 'UberPrototype',
-    type: 'Mobile experience',
-    description:
-      'A ride-booking prototype with interactive maps, live location, destination search, and ride selection.',
-    stack: ['React Native', 'Expo', 'TypeScript', 'Maps'],
-    href: `${links.github}/UberPrototype`,
-    tone: 'violet',
-  },
-  {
-    number: '02',
-    name: 'Shopcentral',
-    type: 'Web application',
-    description:
-      'A customer interface with Supabase-backed records and an invitation flow.',
-    stack: ['JavaScript', 'Supabase'],
-    href: `${links.github}/Shopcentral`,
-    tone: 'lime',
-  },
-  {
-    number: '03',
-    name: 'Chat app',
-    type: 'Web application',
-    description: 'A chat application published as a public GitHub project.',
-    stack: ['JavaScript'],
-    href: `${links.github}/test-app`,
-    tone: 'orange',
-  },
-];
-
 function Arrow({ diagonal = false }) {
   return <span aria-hidden="true">{diagonal ? '↗' : '→'}</span>;
 }
 
-function ProjectCard({ project }) {
+const projects = [
+  {
+    id: 'enso-impact',
+    name: 'ENSO Impact',
+    category: 'WEB PLATFORM · SUSTAINABILITY',
+    summary: 'Sustainability platform helping SMEs organise actions, track progress and report clearly.',
+    headline: 'Sustainability, made practical.',
+    description:
+      'ENSO gives busy teams a structured place to build a sustainability roadmap, manage initiatives and communicate progress to customers and suppliers.',
+    website: 'https://www.ensoimpact.com/',
+    slides: [
+      {
+        label: '01 / ROADMAP',
+        title: 'Build a clear sustainability roadmap.',
+        description:
+          'A structured framework helps businesses understand what is already in place, spot gaps and prioritise practical next steps.',
+        image: '/assets/projects/enso-roadmap.png',
+        alt: 'ENSO sustainability roadmap interface',
+      },
+      {
+        label: '02 / ACTIONS & PROGRESS',
+        title: 'Keep initiatives moving.',
+        description:
+          'Organise sustainability actions in one place so teams can collaborate, track progress and stay focused on what comes next.',
+        image: '/assets/projects/enso-actions.png',
+        alt: 'ENSO platform action and progress tracking interface',
+      },
+      {
+        label: '03 / REPORTING',
+        title: 'Communicate progress with confidence.',
+        description:
+          'Use sustainability data to respond to customer and supplier requests and create credible reports for tenders and commercial needs.',
+        image: '/assets/projects/enso-reporting.png',
+        alt: 'ENSO sustainability reporting interface',
+      },
+    ],
+  },
+  {
+    id: 'defonic',
+    name: 'Defonic',
+    category: 'DESKTOP SOFTWARE · AMBIENT AUDIO',
+    summary: 'An ambient sound generator for building personalised soundscapes for focus and relaxation.',
+    headline: 'Make room for focus.',
+    description:
+      'Defonic is a Windows sound mixer for creating immersive ambient soundscapes from layered environmental audio.',
+    website: 'https://defonic.com/',
+    slides: [
+      {
+        label: '01 / SOUND MIXER',
+        title: 'Create a soundscape that feels yours.',
+        description:
+          'Mix ambient sounds into a personal backdrop for working, studying or taking time to relax.',
+        image: '/assets/projects/defonic-start.png',
+        alt: 'Defonic soundscape software interface',
+      },
+      {
+        label: '02 / SOUND LIBRARY',
+        title: 'Layer sounds into new combinations.',
+        description:
+          'Choose from more than 30 sounds and use presets as a starting point for your own atmosphere.',
+        image: '/assets/projects/defonic-mixer.png',
+        alt: 'Defonic ambient sound mixer interface',
+      },
+      {
+        label: '03 / DESKTOP EXPERIENCE',
+        title: 'A focused, standalone Windows app.',
+        description:
+          'The software works offline and includes a sleep timer, making it easy to keep a custom soundscape close at hand.',
+        image: '/assets/projects/defonic-library.png',
+        alt: 'Defonic desktop sound collection interface',
+      },
+    ],
+  },
+  {
+    id: 'mint-invest',
+    name: 'Mint Invest',
+    category: 'PROPERTY INVESTMENT ADVISORY · AUSTRALIA',
+    summary: 'Property strategy, research and buying support for Australian investors.',
+    headline: 'Strategy before property.',
+    description:
+      'Mint helps people plan their next property move by comparing their goals, budget and current evidence before they commit.',
+    website: 'https://mintinvest.com.au/',
+    slides: [
+      {
+        label: '01 / SET THE BRIEF',
+        title: 'Start with your goals.',
+        description:
+          'Build a clear brief around your position, timing and plans before looking at properties.',
+        image: '/assets/projects/mintinvest-logo.png',
+        imageTone: 'dark',
+        alt: 'Mint Invest logo',
+      },
+      {
+        label: '02 / TEST THE OPTIONS',
+        title: 'Compare the evidence.',
+        description:
+          'Review location, demand, supply, comparable sales and rental assumptions against the brief.',
+        visual: {
+          eyebrow: 'RESEARCH CHECKS',
+          items: ['Location & demand', 'Supply & competition', 'Rental assumptions', 'Comparable sales'],
+        },
+      },
+      {
+        label: '03 / MAKE A DECISION',
+        title: 'Choose with context.',
+        description:
+          'Understand the trade-offs and decide whether to proceed, revise the brief or pause.',
+        visual: {
+          eyebrow: 'A CLEAR NEXT STEP',
+          items: ['Proceed', 'Revise the brief', 'Pause'],
+        },
+      },
+    ],
+  },
+  {
+    id: 'ditchcarbon',
+    name: 'DitchCarbon',
+    category: 'SCOPE 3 · ENTERPRISE EMISSIONS',
+    summary: 'An enterprise platform to measure supply-chain emissions and help drive reductions.',
+    headline: 'From emissions data to action.',
+    description:
+      'DitchCarbon helps procurement, sustainability and finance teams calculate Scope 3 emissions, find hotspots and work with suppliers on reductions.',
+    website: 'https://ditchcarbon.com/',
+    slides: [
+      {
+        label: '01 / IDENTIFY',
+        title: 'Build a clearer emissions baseline.',
+        description:
+          'Match suppliers against emissions profiles and combine available primary data with traceable sources.',
+        image: '/assets/projects/ditchcarbon-identify.webp',
+        alt: 'DitchCarbon supply-chain emissions platform',
+      },
+      {
+        label: '02 / ANALYSE',
+        title: 'Find the biggest areas of impact.',
+        description:
+          'Explore emissions by supplier, category and region to focus attention where reductions matter most.',
+        image: '/assets/projects/ditchcarbon-analyse.webp',
+        alt: 'DitchCarbon emissions analysis dashboard',
+      },
+      {
+        label: '03 / ACT',
+        title: 'Track progress with suppliers.',
+        description:
+          'Share practical reduction opportunities, set targets and follow progress across the supply chain.',
+        image: '/assets/projects/ditchcarbon-act.png',
+        alt: 'DitchCarbon supplier emissions reduction interface',
+      },
+    ],
+  },
+  {
+    id: 'culturecite',
+    name: 'CultureCite',
+    category: 'WORKPLACE EXPERIENCE PLATFORM',
+    summary: 'A platform for documenting workplace experiences and finding support for next steps.',
+    headline: 'Make workplace experiences easier to document.',
+    description:
+      'CultureCite helps employees track workplace experiences, organise supporting evidence and create visual reports to identify patterns.',
+    website: 'https://culturecite.com/',
+    slides: [
+      {
+        label: '01 / GUIDED PROMPTS',
+        title: 'Keep a structured record.',
+        description:
+          'Step-by-step prompts help employees document the details of workplace experiences as they happen.',
+        image: '/assets/projects/culturecite-dashboard.png',
+        alt: 'CultureCite workplace experience dashboard',
+      },
+      {
+        label: '02 / EVIDENCE & REPORTS',
+        title: 'Bring details together.',
+        description:
+          'Store supporting documents and generate visual reports that help reveal patterns over time.',
+        image: '/assets/projects/culturecite-evidence.png',
+        alt: 'CultureCite evidence repository',
+      },
+      {
+        label: '03 / FIND SUPPORT',
+        title: 'Explore informed next steps.',
+        description:
+          'CultureCite provides a CiteScore indicator and connects employees with local employment attorney resources.',
+        image: '/assets/projects/culturecite-reports.png',
+        alt: 'CultureCite workplace experience report',
+      },
+    ],
+  },
+];
+
+function ProjectShowcase({ project, index }) {
+  const [activeSlide, setActiveSlide] = useState(0);
+  const slide = project.slides[activeSlide];
+  const slideId = `${project.id}-project-slide`;
+
+  const changeSlide = (direction) => {
+    setActiveSlide((current) => (
+      (current + direction + project.slides.length) % project.slides.length
+    ));
+  };
+
   return (
-    <a
-      className={`tb-project tb-project--${project.tone}`}
-      href={project.href}
-      target="_blank"
-      rel="noreferrer"
-    >
-      <div className="tb-project__top">
-        <span className="tb-project__number">{project.number}</span>
-        <span className="tb-project__type">{project.type}</span>
-        <span className="tb-project__arrow"><Arrow diagonal /></span>
+    <div className="tb-project-showcase" id={project.id}>
+      <div className="tb-section-heading">
+        <p className="tb-eyebrow">{String(index + 1).padStart(2, '0')} / SELECTED PROJECT</p>
+        <h2 id={`project-heading-${project.id}`}>{project.name}<span className="tb-accent-dot">.</span></h2>
+        <p className="tb-section-heading__note">{project.summary}</p>
       </div>
-      <div className="tb-project__content">
-        <p>{project.description}</p>
-        <div className="tb-tags" aria-label="Technologies">
-          {project.stack.map((item) => <span key={item}>{item}</span>)}
+      <div className="tb-project-feature">
+        <div className="tb-project-feature__header">
+          <div>
+            <p className="tb-project-feature__eyebrow">{project.category}</p>
+            <h3>{project.headline}</h3>
+            <p className="tb-project-feature__description">{project.description}</p>
+          </div>
+          <a
+            className="tb-project-feature__link"
+            href={project.website}
+            target="_blank"
+            rel="noreferrer"
+          >
+            Visit website <Arrow diagonal />
+          </a>
+        </div>
+        <div
+          className="tb-project-carousel"
+          role="region"
+          aria-roledescription="carousel"
+          aria-label={`${project.name} project information`}
+        >
+          <div
+            className="tb-project-slide"
+            id={slideId}
+            role="group"
+            aria-roledescription="slide"
+            aria-label={`${activeSlide + 1} of ${project.slides.length}`}
+            aria-live="polite"
+          >
+            <figure className={`tb-project-slide__image ${slide.imageTone ? `tb-project-slide__image--${slide.imageTone}` : ''}`}>
+              {slide.image ? (
+                <img src={slide.image} alt={slide.alt} loading="lazy" />
+              ) : (
+                <div className="tb-project-slide__visual">
+                  <span>{slide.visual.eyebrow}</span>
+                  <strong>{slide.title}</strong>
+                  <ul>
+                    {slide.visual.items.map((item, itemIndex) => (
+                      <li key={item}>
+                        <span>{String(itemIndex + 1).padStart(2, '0')}</span>
+                        {item}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              )}
+            </figure>
+            <div className="tb-project-slide__content">
+              <p className="tb-project-feature__eyebrow">{slide.label}</p>
+              <h4>{slide.title}</h4>
+              <p>{slide.description}</p>
+            </div>
+          </div>
+          <div className="tb-project-carousel__controls">
+            <span className="tb-project-carousel__count">
+              {String(activeSlide + 1).padStart(2, '0')}
+              <span> / {String(project.slides.length).padStart(2, '0')}</span>
+            </span>
+            <div className="tb-project-carousel__arrows">
+              <button
+                type="button"
+                onClick={() => changeSlide(-1)}
+                aria-label={`Previous ${project.name} information`}
+                aria-controls={slideId}
+              >
+                <span aria-hidden="true">←</span>
+              </button>
+              <button
+                type="button"
+                onClick={() => changeSlide(1)}
+                aria-label={`Next ${project.name} information`}
+                aria-controls={slideId}
+              >
+                <span aria-hidden="true">→</span>
+              </button>
+            </div>
+          </div>
         </div>
       </div>
-      <h3>{project.name}</h3>
-    </a>
+    </div>
   );
 }
 
 export default function App() {
+  const [activeProject, setActiveProject] = useState(0);
+
   useEffect(() => {
     const sectionByPath = {
-      '/work': 'work',
-      '/work.html': 'work',
       '/about': 'about',
       '/about.html': 'about',
       '/contact': 'contact',
@@ -82,6 +316,12 @@ export default function App() {
     }
   }, []);
 
+  const changeProject = (direction) => {
+    setActiveProject((current) => (
+      (current + direction + projects.length) % projects.length
+    ));
+  };
+
   return (
     <div className="tb-site">
       <header className="tb-header">
@@ -90,7 +330,7 @@ export default function App() {
           <span>TAIMOOR ABBASI</span>
         </a>
         <nav className="tb-nav" aria-label="Main navigation">
-          <a href="#work">Work <span>03</span></a>
+          <a href="#work">Work <span>05</span></a>
           <a href="#about">About</a>
           <a className="tb-nav__contact" href="#contact">Let’s talk <Arrow diagonal /></a>
         </nav>
@@ -126,23 +366,54 @@ export default function App() {
             </div>
             <span className="tb-profile-card__scribble" aria-hidden="true">↗</span>
           </aside>
-          <div className="tb-hero__index"><span>01</span> / 03</div>
         </section>
 
         <section className="tb-work" id="work">
-          <div className="tb-section-heading">
-            <p className="tb-eyebrow">A FEW THINGS I’VE BUILT</p>
-            <h2>Selected work<span className="tb-accent-dot">.</span></h2>
-            <p className="tb-section-heading__note">
-              Experiments and applications from my public GitHub projects.
-            </p>
+          <div
+            className="tb-projects-carousel"
+            role="region"
+            aria-roledescription="carousel"
+            aria-label="Selected projects"
+          >
+            <div
+              id="selected-project-slide"
+              role="group"
+              aria-roledescription="slide"
+              aria-label={`${activeProject + 1} of ${projects.length}`}
+              aria-labelledby={`project-heading-${projects[activeProject].id}`}
+              aria-live="polite"
+            >
+              <ProjectShowcase
+                key={projects[activeProject].id}
+                project={projects[activeProject]}
+                index={activeProject}
+              />
+            </div>
+            <div className="tb-project-carousel__controls tb-projects-carousel__controls">
+              <span className="tb-project-carousel__count">
+                {String(activeProject + 1).padStart(2, '0')}
+                <span> / {String(projects.length).padStart(2, '0')}</span>
+              </span>
+              <div className="tb-project-carousel__arrows">
+                <button
+                  type="button"
+                  onClick={() => changeProject(-1)}
+                  aria-label="Previous project"
+                  aria-controls="selected-project-slide"
+                >
+                  <span aria-hidden="true">←</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => changeProject(1)}
+                  aria-label="Next project"
+                  aria-controls="selected-project-slide"
+                >
+                  <span aria-hidden="true">→</span>
+                </button>
+              </div>
+            </div>
           </div>
-          <div className="tb-project-grid">
-            {projects.map((project) => <ProjectCard key={project.number} project={project} />)}
-          </div>
-          <a className="tb-text-link" href={links.github} target="_blank" rel="noreferrer">
-            Browse all public repositories <Arrow diagonal />
-          </a>
         </section>
 
         <section className="tb-about" id="about">
@@ -159,6 +430,15 @@ export default function App() {
               networking and security-operations background shapes how I protect
               user data and design reliable systems.
             </p>
+            <div className="tb-about__actions">
+              <a
+                className="tb-button"
+                href="/assets/taimoor-abbasi-resume.pdf"
+                download
+              >
+                Download resume <span aria-hidden="true">↓</span>
+              </a>
+            </div>
             <div className="tb-resume-skills">
               <div className="tb-resume-skills__group">
                 <h3>Development</h3>

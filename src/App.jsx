@@ -203,6 +203,15 @@ function ProjectShowcase({ project, index }) {
   const slide = project.slides[activeSlide];
   const slideId = `${project.id}-project-slide`;
 
+  useEffect(() => {
+    project.slides.forEach(({ image }) => {
+      if (image) {
+        const preloadedImage = new Image();
+        preloadedImage.src = image;
+      }
+    });
+  }, [project]);
+
   const changeSlide = (direction) => {
     setActiveSlide((current) => (
       (current + direction + project.slides.length) % project.slides.length
@@ -248,7 +257,7 @@ function ProjectShowcase({ project, index }) {
           >
             <figure className={`tb-project-slide__image ${slide.imageTone ? `tb-project-slide__image--${slide.imageTone}` : ''}`}>
               {slide.image ? (
-                <img src={slide.image} alt={slide.alt} loading="lazy" />
+                <img src={slide.image} alt={slide.alt} loading="eager" decoding="async" />
               ) : (
                 <div className="tb-project-slide__visual">
                   <span>{slide.visual.eyebrow}</span>

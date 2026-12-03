@@ -139,24 +139,24 @@ const projects = [
         title: 'Build a clearer emissions baseline.',
         description:
           'Match suppliers against emissions profiles and combine available primary data with traceable sources.',
-        image: '/assets/projects/ditchcarbon-identify.webp',
-        alt: 'DitchCarbon supply-chain emissions platform',
+        image: '/assets/projects/ditchcarbon-calculation-methods.webp',
+        alt: 'DitchCarbon calculation methods chart',
       },
       {
         label: '02 / ANALYSE',
         title: 'Find the biggest areas of impact.',
         description:
           'Explore emissions by supplier, category and region to focus attention where reductions matter most.',
-        image: '/assets/projects/ditchcarbon-analyse.webp',
-        alt: 'DitchCarbon emissions analysis dashboard',
+        image: '/assets/projects/ditchcarbon-forecast.webp',
+        alt: 'DitchCarbon emissions forecast chart',
       },
       {
         label: '03 / ACT',
         title: 'Track progress with suppliers.',
         description:
           'Share practical reduction opportunities, set targets and follow progress across the supply chain.',
-        image: '/assets/projects/ditchcarbon-act.png',
-        alt: 'DitchCarbon supplier emissions reduction interface',
+        image: '/assets/projects/ditchcarbon-reduction-actions.webp',
+        alt: 'DitchCarbon supplier reduction actions table',
       },
     ],
   },
@@ -175,24 +175,24 @@ const projects = [
         title: 'Keep a structured record.',
         description:
           'Step-by-step prompts help employees document the details of workplace experiences as they happen.',
-        image: '/assets/projects/culturecite-dashboard.png',
-        alt: 'CultureCite workplace experience dashboard',
+        image: '/assets/projects/culturecite-guided-experience.png',
+        alt: 'CultureCite workplace experience entry form',
       },
       {
         label: '02 / EVIDENCE & REPORTS',
         title: 'Bring details together.',
         description:
           'Store supporting documents and generate visual reports that help reveal patterns over time.',
-        image: '/assets/projects/culturecite-evidence.png',
-        alt: 'CultureCite evidence repository',
+        image: '/assets/projects/culturecite-dashboard.png',
+        alt: 'CultureCite dashboard of documented workplace experiences',
       },
       {
         label: '03 / FIND SUPPORT',
         title: 'Explore informed next steps.',
         description:
           'CultureCite provides a CiteScore indicator and connects employees with local employment attorney resources.',
-        image: '/assets/projects/culturecite-reports.png',
-        alt: 'CultureCite workplace experience report',
+        image: '/assets/projects/culturecite-attorneys.png',
+        alt: 'CultureCite employment attorney directory',
       },
     ],
   },

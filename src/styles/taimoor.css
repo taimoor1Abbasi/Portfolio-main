@@ -533,19 +533,24 @@ a:focus-visible {
 }
 
 .tb-project-slide__image {
-  display: grid;
+  display: block;
   min-width: 0;
-  min-height: 330px;
+  height: clamp(280px, 32vw, 430px);
+  min-height: 0;
   margin: 0;
+  overflow: hidden;
   padding: 22px;
-  place-items: center;
   background: #e6eff9;
 }
 
 .tb-project-slide__image img {
   display: block;
   width: 100%;
-  max-height: 430px;
+  height: 100%;
+  min-width: 0;
+  min-height: 0;
+  max-width: 100%;
+  max-height: 100%;
   object-fit: contain;
 }
 
@@ -556,10 +561,10 @@ a:focus-visible {
 .tb-project-slide__visual {
   display: flex;
   width: 100%;
-  min-height: 286px;
+  height: 100%;
   flex-direction: column;
   justify-content: center;
-  padding: clamp(24px, 4vw, 48px);
+  padding: clamp(16px, 3vw, 36px);
   background: #10233f;
   color: #edf4fb;
 }
@@ -1085,14 +1090,6 @@ a:focus-visible {
 
   .tb-project-slide {
     grid-template-columns: 1fr;
-  }
-
-  .tb-project-slide__image {
-    min-height: 0;
-  }
-
-  .tb-project-slide__image img {
-    max-height: 380px;
   }
 
   .tb-about {

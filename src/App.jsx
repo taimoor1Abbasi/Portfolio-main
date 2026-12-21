@@ -492,19 +492,6 @@ export default function App() {
               </article>
               <article className="tb-resume-entry">
                 <div className="tb-resume-entry__meta">
-                  <span>SEP 2024 — MAR 2025</span>
-                  <span>OAKVILLE, ONTARIO · CANADA</span>
-                </div>
-                <h4>Data Product Owner</h4>
-                <p className="tb-resume-entry__organization">FirstService Residential · Contract</p>
-                <ul>
-                  <li>Managed master-data product backlogs through profiling, quality remediation, source-to-target mapping, and ERP readiness.</li>
-                  <li>Translated business needs into user stories and acceptance criteria with subject matter experts and technical teams.</li>
-                  <li>Tracked data-domain readiness, dependencies, and quality risks across migration waves.</li>
-                </ul>
-              </article>
-              <article className="tb-resume-entry">
-                <div className="tb-resume-entry__meta">
                   <span>MAR 2024 — AUG 2024</span>
                   <span>SILARIS SOLUTIONS</span>
                 </div>
